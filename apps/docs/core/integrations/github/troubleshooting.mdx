@@ -11,6 +11,12 @@ Open [GitHub App installations](https://github.com/settings/installations) and c
 
 Confirm the owner and repository name in Kaneo. An organization owner may need to approve the installation or permission changes.
 
+## Kaneo asks you to enable GitHub sign-in
+
+The integration settings show "Ask your instance administrator to enable GitHub sign-in." when the instance has no GitHub OAuth credentials. Nobody can link a GitHub account without them, so people without a linked GitHub account cannot connect a repository.
+
+Set `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET` as described in [Sign in with GitHub](/core/social-providers/github), then recreate the application container. The OAuth App's callback URL is `https://kaneo.example.com/api/auth/callback/github`. This also adds GitHub to the sign-in page.
+
 ## Credentials changed, but Kaneo still fails
 
 Update the instance's [GitHub environment variables](/core/installation/environment-variables#github-integration), then recreate the application container:

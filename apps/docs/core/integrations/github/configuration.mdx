@@ -3,7 +3,7 @@ title: "Connect a GitHub repository"
 description: "Add the app credentials, connect a project, and verify synchronization."
 ---
 
-First [create and install a GitHub App](/core/integrations/github/setup). GitHub sign-in is separate and uses [OAuth settings](/core/social-providers/github).
+First [create and install a GitHub App](/core/integrations/github/setup) and set up [GitHub sign-in](/core/social-providers/github). Kaneo needs both before a repository can be connected.
 
 ## Add the instance credentials
 
@@ -18,6 +18,8 @@ GITHUB_PRIVATE_KEY_BASE64=your-base64-encoded-private-key
 
 Encode the downloaded PEM file without printing it into logs or committing it. Alternatively, set `GITHUB_PRIVATE_KEY` to the full PEM with real line breaks or literal `\n` sequences. `GITHUB_PRIVATE_KEY_BASE64` takes precedence if both are present.
 
+The instance also needs `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET` from the [GitHub sign-in guide](/core/social-providers/github). Without GitHub sign-in credentials nobody can link a GitHub account, and the integration settings show "Ask your instance administrator to enable GitHub sign-in." Setting them also adds GitHub to the sign-in page.
+
 Recreate the application container to apply the environment:
 
 ```bash
@@ -29,7 +31,7 @@ For Kubernetes, pass the same values through a Secret using your deployment's ex
 ## Connect the project
 
 1. Open **Settings → Projects**, select the project, then open **Integrations** and select **Connect** next to GitHub.
-2. Link your GitHub account if Kaneo asks for it. Kaneo uses it to confirm that you administer the repository.
+2. Link your GitHub account if it is not linked yet. Kaneo uses it to confirm that you administer the repository.
 3. Type the repository as `owner/name`, or select **Browse** and search the repositories your installed app can reach. Kaneo checks the installation as soon as you pick one.
 4. Select **Connect repository**.
 5. Create a test task and check that its GitHub issue appears.
