@@ -178,6 +178,16 @@ describe("API integration: custom OAuth profile refresh", () => {
         locale: "de",
       });
     });
+
+    it("creates a verified user when the provider sends no email_verified claim and the instance assumes it", async () => {
+      vi.stubEnv("CUSTOM_OAUTH_ASSUME_EMAIL_VERIFIED", "true");
+
+      await signIn({ email_verified: undefined });
+
+      expect(await loadUser("jane@example.com")).toMatchObject({
+        emailVerified: true,
+      });
+    });
   });
 
   describe("returning users", () => {

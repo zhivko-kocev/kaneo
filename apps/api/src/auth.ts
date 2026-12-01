@@ -746,6 +746,7 @@ export const auth = betterAuth({
             return mapCustomOAuthProfileToUser(
               profile,
               parseManagedProfileFields(),
+              process.env.CUSTOM_OAUTH_ASSUME_EMAIL_VERIFIED === "true",
             );
           },
         },

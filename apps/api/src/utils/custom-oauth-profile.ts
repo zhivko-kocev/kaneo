@@ -20,6 +20,7 @@ export function readCustomOAuthPicture(profile: Record<string, unknown>) {
 export function mapCustomOAuthProfileToUser(
   profile: Record<string, unknown>,
   managedFields: readonly ManagedProfileField[] = [],
+  assumeEmailVerified = false,
 ) {
   const email = stringOrEmpty(profile.email);
   const nameFromParts = [
@@ -46,5 +47,8 @@ export function mapCustomOAuthProfileToUser(
       : typeof profile.locale === "string"
         ? { locale: profile.locale }
         : {}),
+    ...(assumeEmailVerified && email && profile.email_verified == null
+      ? { emailVerified: true }
+      : {}),
   };
 }

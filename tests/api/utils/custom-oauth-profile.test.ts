@@ -87,6 +87,18 @@ describe("mapCustomOAuthProfileToUser", () => {
       ),
     ).toEqual({ name: "Jane Doe", image: undefined, locale: null });
   });
+
+  it.each([
+    [{ email: "jane@example.com" }, { name: "jane", emailVerified: true }],
+    [{ email: "jane@example.com", email_verified: false }, { name: "jane" }],
+    [{ email: "jane@example.com", email_verified: "false" }, { name: "jane" }],
+    [{ name: "Jane Doe" }, { name: "Jane Doe" }],
+  ])(
+    "assumes a verified email only when the claim is absent: %j",
+    (profile, expected) => {
+      expect(mapCustomOAuthProfileToUser(profile, [], true)).toEqual(expected);
+    },
+  );
 });
 
 describe("readCustomOAuthPicture", () => {
